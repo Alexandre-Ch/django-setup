@@ -1,4 +1,5 @@
 from django import get_version
+from django.http import HttpResponse
 from django.views.generic import TemplateView
 
 
@@ -9,3 +10,7 @@ class HomeView(TemplateView):
         context = super().get_context_data(**kwargs)
         context['django_version'] = get_version()
         return context
+
+
+def post(request):
+    return HttpResponse("Hello World")
