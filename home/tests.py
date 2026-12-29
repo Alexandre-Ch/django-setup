@@ -9,7 +9,8 @@ class HomePageTests(TestCase):
         response = self.client.get('/')
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'The install worked successfully! Congratulations!')
+        self.assertContains(response, '<h1>Bem-vindo ao projeto Django</h1>', html=True)
+        self.assertContains(response, 'Esta página utiliza herança de templates.')
 
     def test_post_view_returns_hello_world(self):
         response = self.client.get('/post/')
