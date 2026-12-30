@@ -5,6 +5,8 @@ from django import get_version
 from django.http import HttpResponse
 from django.views.generic import TemplateView
 
+from .models import Post
+
 
 class HomeView(TemplateView):
     template_name = 'home/index.html'
@@ -12,6 +14,7 @@ class HomeView(TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['django_version'] = get_version()
+        context['posts'] = Post.objects.filter(status=1)
         return context
 
 
