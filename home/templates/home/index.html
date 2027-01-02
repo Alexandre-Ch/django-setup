@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Página inicial{% endblock %}
+
+{% block content %}
+    <h1>Bem-vindo ao projeto Django</h1>
+    <p>Esta página utiliza herança de templates.</p>
+
+    {% for post in posts %}
+        <article>
+            <h2>{{ post.title }}</h2>
+            <p>{{ post.content|linebreaksbr }}</p>
+            <p>Autor: {{ post.author.get_full_name|default:post.author.username }}</p>
+        </article>
+    {% empty %}
+        <p>Nenhuma publicação disponível.</p>
+    {% endfor %}
+{% endblock %}
